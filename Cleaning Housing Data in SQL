@@ -131,7 +131,4 @@ order by PropertyAddress
 alter table PortfolioProjects.dbo.NashvilleHousing
 DROP COLUMN PropertyAddress, OwnerAddress, TaxDistrict, SaleDate
 
-alter table PortfolioProjects.dbo.NashvilleHousing
-DROP COLUMN SaleDate
-
 select * from PortfolioProjects.dbo.NashvilleHousing
