@@ -59,7 +59,7 @@ Add PropertySplitCity nvarchar(255)
 GO
 
 update NashvilleHousing
-set PropertySplitCity = parsename(replace(PropertyAddress, ',', '.'), 1)
+set PropertySplitCity = ltrim(parsename(replace(PropertyAddress, ',', '.'), 1))
 
 -- Now, separating out the OwnerAddress
 
@@ -81,14 +81,14 @@ Add OwnerSplitCity nvarchar(255)
 GO
 
 update NashvilleHousing
-set OwnerSplitCity = parsename(replace(OwnerAddress, ',', '.'), 2)
+set OwnerSplitCity = ltrim(parsename(replace(OwnerAddress, ',', '.'), 2))
 
 alter table NashvilleHousing
 Add OwnerSplitState nvarchar(255)
 GO
 
 update NashvilleHousing
-set OwnerSplitState = parsename(replace(OwnerAddress, ',', '.'), 1)
+set OwnerSplitState = ltrim(parsename(replace(OwnerAddress, ',', '.'), 1))
 
 -- Cleaning up the SoldAsVacant column to standardize Y/N to Yes/No
 
