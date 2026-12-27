@@ -1,11 +1,12 @@
 -- Data Cleaning Project
 
 -- Removing time from date
-select SaleDateConverted, CONVERT(Date, SaleDate)
+select SaleDate, CONVERT(Date, SaleDate)
 from PortfolioProjects.dbo.NashvilleHousing
 
 alter table PortfolioProjects.dbo.NashvilleHousing
 add SaleDateConverted Date
+GO
 
 update PortfolioProjects.dbo.NashvilleHousing
 set SaleDateConverted = CONVERT(Date, SaleDate)
@@ -48,12 +49,14 @@ from PortfolioProjects.dbo.NashvilleHousing
 
 alter table NashvilleHousing
 Add PropertySplitAddress nvarchar(255)
+GO
 
 update NashvilleHousing
 set PropertySplitAddress = parsename(replace(PropertyAddress, ',', '.'), 2)
 
 alter table NashvilleHousing
 Add PropertySplitCity nvarchar(255)
+GO
 
 update NashvilleHousing
 set PropertySplitCity = parsename(replace(PropertyAddress, ',', '.'), 1)
@@ -68,18 +71,21 @@ from PortfolioProjects.dbo.NashvilleHousing
 
 alter table NashvilleHousing
 Add OwnerSplitAddress nvarchar(255)
+GO
 
 update NashvilleHousing
 set OwnerSplitAddress = parsename(replace(OwnerAddress, ',', '.'), 3)
 
 alter table NashvilleHousing
 Add OwnerSplitCity nvarchar(255)
+GO
 
 update NashvilleHousing
 set OwnerSplitCity = parsename(replace(OwnerAddress, ',', '.'), 2)
 
 alter table NashvilleHousing
 Add OwnerSplitState nvarchar(255)
+GO
 
 update NashvilleHousing
 set OwnerSplitState = parsename(replace(OwnerAddress, ',', '.'), 1)
