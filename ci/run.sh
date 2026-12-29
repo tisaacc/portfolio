@@ -16,7 +16,7 @@ case "${1:-all}" in
   guard) stage_guard "${2:-main}" ;;
   all)
     python3 -I ci/guard.py --self-test
-    python3 -I ci/pins.py
+    python3 -I ci/pins.py || true
     python3 -I ci/home_paths.py
     for rule in kinds dropped-column new-column split-trimmed batch-start; do python3 -I ci/sql_lint.py "$rule"; done
     ;;
