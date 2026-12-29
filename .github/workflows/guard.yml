@@ -1,0 +1,25 @@
+name: guard
+# pull_request_target runs this file and ci/guard.py as they are on the base branch, so a change
+# cannot switch off the rule that judges it. The change is checked out only to be read.
+on:
+  pull_request_target:  # zizmor: ignore[dangerous-triggers] nothing from the change is run
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: base
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+      - run: python3 -I base/ci/guard.py base head
+        env:
+          GUARD_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'guardrail-change') && '1' || '' }}

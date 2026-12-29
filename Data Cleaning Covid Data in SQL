@@ -75,7 +75,7 @@ order by 2, 3
 
 -- Using CTE
 
-with population_vaccinated (continent, location, date, population, new_vaccinations, rolling_vaccinations)
+;with population_vaccinated (continent, location, date, population, new_vaccinations, rolling_vaccinations)
 as
 (
 select dea.continent, dea.location, dea.date, dea.population, vac.new_vaccinations, sum(vac.new_vaccinations) over (partition by dea.location order by dea.location, dea.date) as rolling_vaccinations
@@ -114,6 +114,7 @@ from #PercentPopulationVaccinated
 where continent is not null
 
 -- Creating view to store data for Tableau
+GO
 
 create view PercentPopulationVaccinated as 
 select dea.continent, dea.location, dea.date, dea.population, vac.new_vaccinations, sum(vac.new_vaccinations) over (partition by dea.location order by dea.location, dea.date) as rolling_vaccinations
