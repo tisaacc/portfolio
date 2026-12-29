@@ -22,4 +22,4 @@ jobs:
           path: head
       - run: python3 -I base/ci/guard.py base head
         env:
-          GUARD_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'guardrail-change') && '1' || '' }}
+          GUARD_APPROVED: ${{ contains(toJSON(github.event.pull_request.labels.*.name), '"guardrail-change"') && '1' || '' }}
