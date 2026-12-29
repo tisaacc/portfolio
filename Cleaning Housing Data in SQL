@@ -52,7 +52,7 @@ Add PropertySplitAddress nvarchar(255)
 GO
 
 update NashvilleHousing
-set PropertySplitAddress = parsename(replace(PropertyAddress, ',', '.'), 2)
+set PropertySplitAddress = ltrim(parsename(replace(PropertyAddress, ',', '.'), 2))
 
 alter table NashvilleHousing
 Add PropertySplitCity nvarchar(255)
@@ -74,7 +74,7 @@ Add OwnerSplitAddress nvarchar(255)
 GO
 
 update NashvilleHousing
-set OwnerSplitAddress = parsename(replace(OwnerAddress, ',', '.'), 3)
+set OwnerSplitAddress = ltrim(parsename(replace(OwnerAddress, ',', '.'), 3))
 
 alter table NashvilleHousing
 Add OwnerSplitCity nvarchar(255)
